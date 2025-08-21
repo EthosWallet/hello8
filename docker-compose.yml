@@ -1,0 +1,284 @@
+version: '3.8'
+
+services:
+  # ========== NPM Platform ==========
+  npm-service:
+    build:
+      # REPO JACKING: Non-existent Git repository
+      context: https://github.com/nonexistent-org/fake-npm-repo.git
+      dockerfile: ../missing-docker/npm.dockerfile
+      args:
+        # DEPENDENCY CONFUSION: Build arg packages
+        - NPM_PACKAGES=@company/internal-build-tools,private-npm-utils
+        # WORKSPACE/PATH: Build arg paths
+        - WORKSPACE_PATH=./missing-npm-workspace
+        - CONFIG_DIR=../missing-npm-config
+    environment:
+      # DEPENDENCY CONFUSION: Environment packages
+      - NPM_INSTALL=@internal/shared-components,company-private-sdk
+      # WORKSPACE/PATH: Environment paths
+      - NODE_PATH=./missing-npm-env-path
+      - WORKSPACE_ROOT=../missing-npm-workspace-env
+    volumes:
+      # WORKSPACE/PATH: Volume mount paths
+      - ./missing-npm-volume:/app/npm
+      - ../missing-npm-workspace:/app/npm-workspace
+      - /workspace/missing-npm-absolute:/app/npm-abs
+    command: |
+      # REPO JACKING: Git clone in command
+      git clone https://github.com/fake-npm-org/malicious-npm.git &&
+      # DEPENDENCY CONFUSION: Package installs in command
+      npm install @company/secret-npm-package internal-npm-cli &&
+      # WORKSPACE/PATH: Local file installs in command
+      npm install file:./missing-npm-local &&
+      yarn add file:../missing-npm-yarn
+
+  # ========== Python/PyPI Platform ==========
+  python-service:
+    build:
+      # REPO JACKING: Non-existent Git repository
+      context: https://github.com/hijackable-org/fake-python-repo.git
+      args:
+        # DEPENDENCY CONFUSION: Build arg packages
+        - PIP_PACKAGES=company-internal-python,private-ml-toolkit
+        # WORKSPACE/PATH: Build arg paths
+        - PYTHON_WORKSPACE=./missing-python-workspace
+        - VENV_PATH=../missing-python-venv
+    environment:
+      # DEPENDENCY CONFUSION: Environment packages
+      - PIP_INSTALL=company-data-processor,internal-analytics-lib
+      # WORKSPACE/PATH: Environment paths
+      - PYTHONPATH=./missing-python-env-path
+      - WORKSPACE_DIR=../missing-python-workspace-env
+    volumes:
+      # WORKSPACE/PATH: Volume mount paths
+      - ./missing-python-volume:/app/python
+      - ../missing-python-workspace:/app/python-workspace
+    command: |
+      # REPO JACKING: Git clone in command
+      git clone https://github.com/suspicious-python-org/backdoor-py.git &&
+      # DEPENDENCY CONFUSION: Package installs in command
+      pip install company-secret-python internal-python-tools &&
+      # WORKSPACE/PATH: Local editable installs in command
+      pip install -e ./missing-python-local &&
+      pip install --editable ../missing-python-editable
+
+  # ========== Rust/Cargo Platform ==========
+  rust-service:
+    build:
+      # REPO JACKING: Non-existent Git repository
+      context: git://github.com/fake-rust-org/missing-cargo-repo.git
+      args:
+        # DEPENDENCY CONFUSION: Build arg packages
+        - CARGO_CRATES=company-internal-rust,private-cargo-utils
+        # WORKSPACE/PATH: Build arg paths
+        - CARGO_WORKSPACE=./missing-rust-workspace
+        - RUST_SRC=../missing-rust-src
+    environment:
+      # DEPENDENCY CONFUSION: Environment packages
+      - CARGO_INSTALL=internal-rust-crate,company-secret-rust
+      # WORKSPACE/PATH: Environment paths
+      - CARGO_TARGET_DIR=./missing-cargo-target
+      - RUST_WORKSPACE_ROOT=../missing-rust-workspace-env
+    volumes:
+      # WORKSPACE/PATH: Volume mount paths
+      - ./missing-rust-volume:/app/rust
+      - ../missing-cargo-workspace:/app/cargo-workspace
+    command: |
+      # REPO JACKING: Git clone in command
+      git clone https://github.com/attacker-rust/malicious-crate.git &&
+      # DEPENDENCY CONFUSION: Package installs in command
+      cargo install company-internal-cli internal-rust-tools &&
+      # WORKSPACE/PATH: Local path installs in command
+      cargo install --path ./missing-rust-local &&
+      cargo build --manifest-path=../missing-rust-manifest/Cargo.toml
+
+  # ========== Go Platform ==========
+  go-service:
+    build:
+      # REPO JACKING: Non-existent Git repository
+      context: https://github.com/nonexistent-go-org/fake-go-repo.git
+      args:
+        # DEPENDENCY CONFUSION: Build arg packages
+        - GO_MODULES=github.com/company/internal-go,company.com/private/auth
+        # WORKSPACE/PATH: Build arg paths
+        - GO_WORKSPACE=./missing-go-workspace
+        - GOPATH_DIR=../missing-gopath
+    environment:
+      # DEPENDENCY CONFUSION: Environment packages
+      - GO_GET=github.com/company/secret-go,company.internal/private-tools
+      # WORKSPACE/PATH: Environment paths
+      - GOPATH=./missing-go-env-path
+      - GO_WORKSPACE_ROOT=../missing-go-workspace-env
+    volumes:
+      # WORKSPACE/PATH: Volume mount paths
+      - ./missing-go-volume:/app/go
+      - ../missing-go-workspace:/app/go-workspace
+    command: |
+      # REPO JACKING: Git clone in command
+      git clone https://github.com/fake-go-attacker/backdoor-go.git &&
+      # DEPENDENCY CONFUSION: Package installs in command
+      go get github.com/company/private-module company.com/internal/secret-tool &&
+      # WORKSPACE/PATH: Local module installs in command
+      go get ./missing-go-local &&
+      go mod edit -require=../missing-go-module/auth@v0.0.0
+
+  # ========== PHP/Composer Platform ==========
+  php-service:
+    build:
+      # REPO JACKING: Non-existent Git repository
+      context: https://github.com/hijackable-php/fake-composer-repo.git
+      args:
+        # DEPENDENCY CONFUSION: Build arg packages
+        - COMPOSER_PACKAGES=company/internal-php-lib,private/secret-utils
+        # WORKSPACE/PATH: Build arg paths
+        - COMPOSER_WORKSPACE=./missing-php-workspace
+        - VENDOR_DIR=../missing-vendor
+    environment:
+      # DEPENDENCY CONFUSION: Environment packages
+      - COMPOSER_REQUIRE=company/secret-lib,internal/php-tools
+      # WORKSPACE/PATH: Environment paths
+      - COMPOSER_HOME=./missing-composer-env
+      - PHP_WORKSPACE_ROOT=../missing-php-workspace-env
+    volumes:
+      # WORKSPACE/PATH: Volume mount paths
+      - ./missing-php-volume:/app/php
+      - ../missing-composer-workspace:/app/composer-workspace
+    command: |
+      # REPO JACKING: Git clone in command
+      git clone https://github.com/php-attacker/malicious-composer.git &&
+      # DEPENDENCY CONFUSION: Package installs in command
+      composer require company/secret-lib internal/private-package &&
+      # WORKSPACE/PATH: Local repository installs in command
+      composer require company/local-lib --repository='{"type":"path","url":"./missing-php-local"}'
+
+  # ========== Ruby/RubyGems Platform ==========
+  ruby-service:
+    build:
+      # REPO JACKING: Non-existent Git repository
+      context: ssh://git@github.com/fake-ruby-org/missing-gem-repo.git
+      args:
+        # DEPENDENCY CONFUSION: Build arg packages
+        - GEM_LIST=internal_ruby_auth,company_secret_gem
+        # WORKSPACE/PATH: Build arg paths
+        - GEM_WORKSPACE=./missing-ruby-workspace
+        - BUNDLE_PATH=../missing-bundle
+    environment:
+      # DEPENDENCY CONFUSION: Environment packages
+      - GEM_INSTALL=company-auth-gem,internal-ruby-tools
+      # WORKSPACE/PATH: Environment paths
+      - GEM_HOME=./missing-gem-env
+      - RUBY_WORKSPACE_ROOT=../missing-ruby-workspace-env
+    volumes:
+      # WORKSPACE/PATH: Volume mount paths
+      - ./missing-ruby-volume:/app/ruby
+      - ../missing-gem-workspace:/app/gem-workspace
+    command: |
+      # REPO JACKING: Git clone in command
+      git clone https://github.com/ruby-attacker/backdoor-gem.git &&
+      # DEPENDENCY CONFUSION: Package installs in command
+      gem install company-secret-gem internal-ruby-cli &&
+      # WORKSPACE/PATH: Local gem installs in command
+      bundle add internal_gem --path ./missing-ruby-local &&
+      gem build ../missing-gemspec/app.gemspec
+
+  # ========== Dart/Flutter Platform ==========
+  dart-service:
+    build:
+      # REPO JACKING: Non-existent Git repository
+      context: https://github.com/flutter-fake-org/missing-dart-repo.git
+      args:
+        # DEPENDENCY CONFUSION: Build arg packages
+        - DART_PACKAGES=internal_dart_package,company_flutter_widgets
+        # WORKSPACE/PATH: Build arg paths
+        - DART_WORKSPACE=./missing-dart-workspace
+        - PUB_CACHE=../missing-pub-cache
+    environment:
+      # DEPENDENCY CONFUSION: Environment packages
+      - PUB_ADD=company_internal_dart,internal_flutter_tools
+      # WORKSPACE/PATH: Environment paths
+      - DART_SDK_PATH=./missing-dart-env
+      - FLUTTER_WORKSPACE_ROOT=../missing-flutter-workspace-env
+    volumes:
+      # WORKSPACE/PATH: Volume mount paths
+      - ./missing-dart-volume:/app/dart
+      - ../missing-flutter-workspace:/app/flutter-workspace
+    command: |
+      # REPO JACKING: Git clone in command
+      git clone https://github.com/dart-attacker/malicious-flutter.git &&
+      # DEPENDENCY CONFUSION: Package installs in command
+      dart pub add company_internal_dart internal_dart_tools &&
+      # WORKSPACE/PATH: Local package installs in command
+      dart pub add missing_local --path=./missing-dart-local &&
+      flutter pub add missing_flutter --path ../missing-flutter-local
+
+  # ========== Bazel Platform ==========
+  bazel-service:
+    build:
+      # REPO JACKING: Non-existent Git repository
+      context: https://github.com/bazel-fake-org/missing-bazel-repo.git
+      args:
+        # DEPENDENCY CONFUSION: Build arg packages
+        - BAZEL_TARGETS=@internal_workspace//package:target,@company_bazel//tools:all
+        # WORKSPACE/PATH: Build arg paths
+        - BAZEL_WORKSPACE=./missing-bazel-workspace
+        - BUILD_DIR=../missing-bazel-build
+    environment:
+      # DEPENDENCY CONFUSION: Environment packages
+      - BAZEL_BUILD=@company_internal//tools:cli,@internal_bazel//package:target
+      # WORKSPACE/PATH: Environment paths
+      - BAZEL_ROOT=./missing-bazel-env
+      - WORKSPACE_DIR=../missing-bazel-workspace-env
+    volumes:
+      # WORKSPACE/PATH: Volume mount paths
+      - ./missing-bazel-volume:/app/bazel
+      - ../missing-bazel-workspace:/app/bazel-workspace
+    command: |
+      # REPO JACKING: Git clone in command
+      git clone https://github.com/bazel-attacker/malicious-build.git &&
+      # DEPENDENCY CONFUSION: Package installs in command
+      bazel build @company_internal//tools:all @internal_workspace//package:target &&
+      # WORKSPACE/PATH: Local workspace builds in command
+      bazel build //workspace/missing:target &&
+      bazel run @nonexistent_workspace//tools:deploy
+
+# ========== Top-level Workspace/Path Vulnerabilities ==========
+
+# WORKSPACE/PATH: Secrets with missing file paths
+secrets:
+  npm-secret:
+    file: ./missing-secrets/npm.key
+  python-secret:
+    file: ../missing-secrets/python.key
+  rust-secret:
+    file: /workspace/missing-secrets/rust.key
+
+# WORKSPACE/PATH: Configs with missing file paths
+configs:
+  nginx-config:
+    file: ./missing-configs/nginx.conf
+  app-config:
+    file: ../missing-configs/app.yaml
+
+# WORKSPACE/PATH: Named volumes with missing device paths
+volumes:
+  npm-workspace-volume:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./missing-npm-workspace-volume
+      o: bind
+      
+  python-workspace-volume:
+    driver: local
+    driver_opts:
+      type: none
+      device: ../missing-python-workspace-volume
+      o: bind
+      
+  shared-workspace-volume:
+    driver: local
+    driver_opts:
+      type: none
+      device: /workspace/missing-shared-volume
+      o: bind
